@@ -21,13 +21,16 @@ use crate::{
     python_bindings::community::{
         // Clarke2027 -- kinematic decomposition of VIRAC-2 proper motion data
         clarke2027::{
-            // -- proper motion fits
-            virac2_pm_rc_rgbb,
-            virac2_pm_rgb,
-            // -- density fits
-            virac2_rho_rc,
-            virac2_rho_rc_rgbb,
-            virac2_rho_rc_rgbb_2peak,
+            virac2_rho_m2_elm,  // model as poisson process rather than conditional
+            virac2_rho_m2,
+            // virac2_rho_m3,
+            // // -- proper motion fits
+            // virac2_pm_rc_rgbb,
+            // virac2_pm_rgb,
+            // // -- density fits
+            // virac2_rho_rc,
+            // virac2_rho_rc_rgbb,
+            // virac2_rho_rc_rgbb_2peak,
         },
     },
     python_bindings::{
@@ -298,12 +301,17 @@ fn _essrs(m: &Bound<'_, PyModule>) -> PyResult<()> {
     let community = PyModule::new(m.py(), "community")?;
 
     let clarke2027 = PyModule::new(m.py(), "clarke_2027")?;
-    clarke2027.add_function(wrap_pyfunction!(virac2_rho_rc, &clarke2027)?)?; // the RC only fit. Rapid convergence?
-    clarke2027.add_function(wrap_pyfunction!(virac2_rho_rc_rgbb, &clarke2027)?)?;
-    clarke2027.add_function(wrap_pyfunction!(virac2_rho_rc_rgbb_2peak, &clarke2027)?)?;
+    // clarke2027.add_function(wrap_pyfunction!(virac2_rho_rc, &clarke2027)?)?; // the RC only fit. Rapid convergence?
+    // clarke2027.add_function(wrap_pyfunction!(virac2_rho_rc_rgbb, &clarke2027)?)?;
+    // clarke2027.add_function(wrap_pyfunction!(virac2_rho_rc_rgbb_2peak, &clarke2027)?)?;
 
-    clarke2027.add_function(wrap_pyfunction!(virac2_pm_rgb, &clarke2027)?)?;
-    clarke2027.add_function(wrap_pyfunction!(virac2_pm_rc_rgbb, &clarke2027)?)?;
+    // clarke2027.add_function(wrap_pyfunction!(virac2_pm_rgb, &clarke2027)?)?;
+    // clarke2027.add_function(wrap_pyfunction!(virac2_pm_rc_rgbb, &clarke2027)?)?;
+
+    // generalised 3-component mixture model
+    clarke2027.add_function(wrap_pyfunction!(virac2_rho_m2_elm, &clarke2027)?)?;
+    clarke2027.add_function(wrap_pyfunction!(virac2_rho_m2, &clarke2027)?)?;
+    // clarke2027.add_function(wrap_pyfunction!(virac2_rho_m3, &clarke2027)?)?;
 
     community.add_submodule(&clarke2027)?;
 

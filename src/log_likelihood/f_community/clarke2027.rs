@@ -1,16 +1,25 @@
 //! Log-Likelihood functions used in Clarke 2027 paper
 
-mod virac2_rho_rc;
-pub use virac2_rho_rc::Clarke2027LogLiViracV2Rc;
+// mod virac2_rho_rc;
+// pub use virac2_rho_rc::Clarke2027LogLiViracV2Rc;
 
-mod virac2_rho_rc_rgbb;
-pub use virac2_rho_rc_rgbb::Clarke2027LogLiViracV2RcRgbb;
+// mod virac2_rho_rc_rgbb;
+// pub use virac2_rho_rc_rgbb::Clarke2027LogLiViracV2RcRgbb;
 
-mod virac2_rho_rc_rgbb_2peak;
-pub use virac2_rho_rc_rgbb_2peak::Clarke2027LogLiViracV2Density;
+// mod virac2_rho_rc_rgbb_2peak;
+// pub use virac2_rho_rc_rgbb_2peak::Clarke2027LogLiViracV2Density;
 
-mod virac2_pm_rc_rgbb;
-pub use virac2_pm_rc_rgbb::C2027LlViracV2ProperMotionRcRgbb;
+// mod virac2_pm_rc_rgbb;
+// pub use virac2_pm_rc_rgbb::C2027LlViracV2ProperMotionRcRgbb;
 
-mod virac2_pm_rgb;
-pub use virac2_pm_rgb::C2027LlViracV2ProperMotion;
+// mod virac2_pm_rgb;
+// pub use virac2_pm_rgb::C2027LlViracV2ProperMotion;
+
+// mod virac2_rho_m3;
+// pub use virac2_rho_m3::C27virac2RhoM3;
+
+mod virac2_rho_m2;
+pub use virac2_rho_m2::C27virac2RhoM2;
+
+mod virac2_rho_m2_elm;
+pub use virac2_rho_m2_elm::C27virac2RhoM2ELM;

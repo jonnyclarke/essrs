@@ -7,7 +7,10 @@ use crate::functions::{
     transforms::apply_transform_column,
     transforms::softplus::{softplus, softplus_inverse, softplus_log_jacobian_inplace},
 };
-use crate::{functions::priors::ln_prior_normal, log_likelihood::{LogLikelihoodModel, Parametrised, ParameterTransformer,},};
+use crate::{
+    functions::priors::ln_prior_normal,
+    log_likelihood::{LogLikelihoodModel, ParameterTransformer, Parametrised},
+};
 
 /// Fit proper motion profile of Red Giant Branch
 pub struct C2027LlViracV2ProperMotion {

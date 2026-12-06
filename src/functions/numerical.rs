@@ -74,6 +74,16 @@ pub fn log_sum_exp(a: f64, b: f64) -> anyhow::Result<f64> {
     Ok(v_max + ((a - v_max).exp() + (b - v_max).exp()).ln())
 }
 
+/// TODO
+#[inline(always)]
+pub fn log_sum_exp_slice(values: &[f64]) -> f64 {
+    let v_max = values.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+
+    let sum: f64 = values.iter().map(|v| (v - v_max).exp()).sum();
+
+    v_max + sum.ln()
+}
+
 #[cfg(test)]
 mod tests {
     use anyhow;

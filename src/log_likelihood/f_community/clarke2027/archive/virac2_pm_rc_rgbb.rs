@@ -16,7 +16,7 @@ use crate::{
             softplus::{softplus, softplus_inverse, softplus_log_jacobian_inplace},
         },
     },
-    log_likelihood::{LogLikelihoodModel, Parametrised, ParameterTransformer,},
+    log_likelihood::{LogLikelihoodModel, ParameterTransformer, Parametrised},
 };
 
 /// Fit proper motion profile of RC and RGBB

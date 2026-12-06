@@ -1,6 +1,8 @@
 //! Helper functions to directly modify log-likelihood to apply prior distributions on given parameters.
-//!
-use crate::functions::likelihood::log_normalised_gaussian;
+
+use statrs::function::gamma::ln_gamma;
+
+use crate::functions::likelihood::{log_normalised_gaussian, log_normalised_gaussian_s2};
 
 #[cfg_attr(all(doc, feature = "doc-math"), katexit::katexit)]
 /// Exponential prior
@@ -26,6 +28,47 @@ pub fn ln_prior_exponential(x: f64, lambda: f64, ll: &mut f64) {
 /// Normal distribution prior
 pub fn ln_prior_normal(x: f64, mu: f64, sigma: f64, ll: &mut f64) {
     *ll += log_normalised_gaussian(x, mu, sigma)
+}
+
+/// Normal distribution prior - known variance
+#[inline(always)]
+pub fn lnprior_normal_var(x: f64, mu: f64, var: f64, ll: &mut f64) {
+    *ll += log_normalised_gaussian_s2(x, mu, var)
+}
+
+/// dirichlet
+/// TODO
+///
+pub fn dirichlet_log_prior(weights: &[f64], alpha: f64) -> f64 {
+    if alpha <= 0.0 || weights.iter().any(|&w| w <= 0.0) {
+        return f64::NEG_INFINITY;
+    }
+
+    let n = weights.len() as f64;
+
+    let log_normalisation = ln_gamma(n * alpha) - n * ln_gamma(alpha);
+
+    let log_weights: f64 = weights.iter().map(|w| w.ln()).sum();
+
+    log_normalisation + (alpha - 1.0) * log_weights
+}
+
+/// gamma function
+/// TODO
+#[inline(always)]
+pub fn gamma_log_prior(
+    alpha: f64,
+    shape: f64,
+    rate: f64,
+) -> f64 {
+    if alpha <= 0.0 {
+        return f64::NEG_INFINITY;
+    }
+
+    shape * rate.ln()
+        - ln_gamma(shape)
+        + (shape - 1.0) * alpha.ln()
+        - rate * alpha
 }
 
 #[cfg(test)]

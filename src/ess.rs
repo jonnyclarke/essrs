@@ -134,7 +134,6 @@ impl EnsembleSliceSampler {
                     .context("initialisation failed . . . log-likelihood invalid")?,
             )
         }
-
         self.state.assign_state_matrix(internal.view());
 
         // we have been working with next. swap next -> current

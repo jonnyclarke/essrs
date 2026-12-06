@@ -10,3 +10,5 @@ __pycache__/
 
 # VScode configurations
 .vscode/
+
+.DS_Store
