@@ -53,6 +53,32 @@ pub fn dirichlet_log_prior(weights: &[f64], alpha: f64) -> f64 {
     log_normalisation + (alpha - 1.0) * log_weights
 }
 
+
+/// Asymmetric Dirichlet log-prior.
+pub fn asymmetric_dirichlet_log_prior(weights: &[f64], alphas: &[f64]) -> f64 {
+    if weights.is_empty()
+        || weights.len() != alphas.len()
+        || weights.iter().any(|&w| w <= 0.0)
+        || alphas.iter().any(|&a| a <= 0.0)
+    {
+        return f64::NEG_INFINITY;
+    }
+
+    let alpha_sum: f64 = alphas.iter().sum();
+
+    let log_normalisation =
+        ln_gamma(alpha_sum)
+        - alphas.iter().map(|&a| ln_gamma(a)).sum::<f64>();
+
+    let log_weights: f64 = weights
+        .iter()
+        .zip(alphas.iter())
+        .map(|(&w, &a)| (a - 1.0) * w.ln())
+        .sum();
+
+    log_normalisation + log_weights
+}
+
 /// gamma function
 /// TODO
 #[inline(always)]

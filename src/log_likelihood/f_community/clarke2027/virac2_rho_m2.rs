@@ -125,7 +125,7 @@ impl LogLikelihoodModel for C27virac2RhoM2 {
         );
 
         // hyper-prior on alpha to allow the model to determine whether to allow mixed distributions
-        ll += gamma_log_prior(alpha_dirichlet, 2_f64, 20_f64);
+        ll += gamma_log_prior(alpha_dirichlet, 1_f64, 2_f64);
 
         for (ks, w) in self.ks.iter().zip(self.w_rc.iter()) {
             let ll_exp = ln_pi_exp + (alpha * *ks - log_exp_int);

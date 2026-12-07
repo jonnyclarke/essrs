@@ -6,7 +6,7 @@ use crate::{
     functions::{
         likelihood::log_normalised_gaussian_s2,
         numerical::{log_diff_exp, log_sum_exp_slice},
-        priors::{dirichlet_log_prior, lnprior_normal_var, gamma_log_prior},
+        priors::{asymmetric_dirichlet_log_prior, lnprior_normal_var},
     },
     log_likelihood::{LogLikelihoodModel, ParameterTransformerConfig, Parametrised},
 };
@@ -34,7 +34,7 @@ impl C27virac2RhoM3 {
             ks_max,
 
             softplus: vec![1, 4, 7, 9, 6, 8],
-            logistic: vec![0, 2, 5, 10],
+            logistic: vec![0, 2, 5],
             ordinal: vec![3, 6, 8],
             stick_break: vec![0, 2, 5],
         }
@@ -44,18 +44,22 @@ impl C27virac2RhoM3 {
 /// Parameters of this model:
 /// - 0:  pi_0      :: weight of the exponential
 /// - 1:  alpha     :: exponential scale height
+/// 
 /// - 2:  pi_1      :: weight of the left-most gaussian
 /// - 3:  mu_1      :: mean of RC Gaussian component
 /// - 4:  sigma_1   :: standard deviation of RC gaussian
+/// 
 /// - 5:  pi_2      :: weight of the left-most gaussian
 /// - 6:  mu_2      :: mean of RC Gaussian component
 /// - 7:  sigma_2   :: standard deviation of RC gaussian
+/// 
 /// - 8:  mu_3      :: mean of RC Gaussian component
 /// - 9:  sigma_4   :: standard deviation of RC gaussian
-/// - 10: alpha     :: hyper-parameter for dirichlet-prior
+/// X - 10: alpha_l     :: hyper-parameter for dirichlet-prior (left of dominant gaussian)
+/// X - 11: alpha_r     :: hyper-parameter for dirichlet-prior (right of dominant gaussian)
 impl Parametrised for C27virac2RhoM3 {
     fn get_n_parameters(&self) -> usize {
-        11
+        10
     }
 }
 
@@ -104,8 +108,9 @@ impl LogLikelihoodModel for C27virac2RhoM3 {
         let mu_3 = parameters[8];
         let var_3 = parameters[9] * parameters[9];
 
-        // hyper-parameters
-        let alpha_dirichlet = parameters[10];
+        // // hyper-parameters
+        // let alpha_dirichlet_l = parameters[10];
+        // let alpha_dirichlet_r = parameters[11];
 
         // integral of the exponential function
         let log_exp_int = -alpha.ln() + log_diff_exp(alpha * self.ks_max, alpha * self.ks_min)?;
@@ -120,22 +125,17 @@ impl LogLikelihoodModel for C27virac2RhoM3 {
         let mut ll = 0.0;
 
         // priors
-        lnprior_normal_var(mu_1, 12.8, 0.04, &mut ll);
-        lnprior_normal_var(mu_2, 13.3, 0.04, &mut ll);
-        lnprior_normal_var(mu_3, 13.8, 0.04, &mut ll);
+        lnprior_normal_var(mu_1, mu_2 - 0.5_f64, 0.04, &mut ll);
+        lnprior_normal_var(mu_3, mu_2 + 0.5_f64, 0.04, &mut ll);
 
-        lnprior_normal_var(var_1, 0.4, 0.01, &mut ll);
-        lnprior_normal_var(var_2, 0.4, 0.01, &mut ll);
-        lnprior_normal_var(var_3, 0.4, 0.01, &mut ll);
+        lnprior_normal_var(var_1, var_2, 0.01, &mut ll);
+        lnprior_normal_var(var_3, var_2, 0.01, &mut ll);
 
         // prior on gaussian mixture weights -- dirichlet
-        ll += dirichlet_log_prior(
+        ll += asymmetric_dirichlet_log_prior(
             &[pi_1 / pi_mix_norm, pi_2 / pi_mix_norm, pi_3 / pi_mix_norm],
-            alpha_dirichlet,
+            &[0.05_f64, 5.0_f64, 0.05_f64],
         );
-
-        // hyper-prior on alpha to allow the model to determine whether to allow mixed distributions
-        ll += gamma_log_prior(alpha_dirichlet, 1_f64, 4_f64);
 
         for (ks, w) in self.ks.iter().zip(self.w_rc.iter()) {
             let ll_exp = ln_pi_exp + (alpha * *ks - log_exp_int);
