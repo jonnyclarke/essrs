@@ -64,7 +64,7 @@ where
         array.shape()
     );
     for x in array.column_mut(col).iter_mut() {
-        *x = f(*x).context("columnwise transform failed")?
+        *x = f(*x).context(format!("columnwise transform failed  -- column {col}"))?
     }
 
     Ok(())

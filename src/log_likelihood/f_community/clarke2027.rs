@@ -15,11 +15,11 @@
 // mod virac2_pm_rgb;
 // pub use virac2_pm_rgb::C2027LlViracV2ProperMotion;
 
-mod virac2_rho_m3;
-pub use virac2_rho_m3::C27virac2RhoM3;
+mod virac2_rho_ks_m3;
+pub use virac2_rho_ks_m3::C27virac2RhoM3;
 
-mod virac2_rho_m2;
-pub use virac2_rho_m2::C27virac2RhoM2;
+mod virac2_rho_ks_m2;
+pub use virac2_rho_ks_m2::C27virac2RhoM2;
 
 // mod virac2_rho_m2_elm;
 // pub use virac2_rho_m2_elm::C27virac2RhoM2ELM;

@@ -138,7 +138,7 @@ impl LogLikelihoodModel for C27virac2RhoM3 {
         );
 
         for (ks, w) in self.ks.iter().zip(self.w_rc.iter()) {
-            let ll_exp = ln_pi_exp + (alpha * *ks - log_exp_int);
+            let ll_exp = ln_pi_exp + (alpha * ks - log_exp_int);
             let ll_comp1 = ln_pi_1 + log_normalised_gaussian_s2(*ks, mu_1, var_1);
             let ll_comp2 = ln_pi_2 + log_normalised_gaussian_s2(*ks, mu_2, var_2);
             let ll_comp3 = ln_pi_3 + log_normalised_gaussian_s2(*ks, mu_3, var_3);

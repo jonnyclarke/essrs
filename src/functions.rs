@@ -7,6 +7,7 @@
 
 pub mod helper;
 pub mod likelihood;
+pub mod normint;
 pub mod numerical;
 pub mod priors;
 pub mod transforms;
