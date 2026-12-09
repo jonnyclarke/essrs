@@ -21,9 +21,11 @@ use crate::{
     python_bindings::community::{
         // Clarke2027 -- kinematic decomposition of VIRAC-2 proper motion data
         clarke2027::{
-            // virac2_rho_m2_elm,  // model as poisson process rather than conditional
+            // exact density functions
             virac2_rho_m2,
             virac2_rho_m3,
+            //
+            // virac2_rho_m2_elm,
             // // -- proper motion fits
             // virac2_pm_rc_rgbb,
             // virac2_pm_rgb,
@@ -308,10 +310,10 @@ fn _essrs(m: &Bound<'_, PyModule>) -> PyResult<()> {
     // clarke2027.add_function(wrap_pyfunction!(virac2_pm_rgb, &clarke2027)?)?;
     // clarke2027.add_function(wrap_pyfunction!(virac2_pm_rc_rgbb, &clarke2027)?)?;
 
-    // generalised 3-component mixture model
-    // clarke2027.add_function(wrap_pyfunction!(virac2_rho_m2_elm, &clarke2027)?)?;
     clarke2027.add_function(wrap_pyfunction!(virac2_rho_m2, &clarke2027)?)?;
     clarke2027.add_function(wrap_pyfunction!(virac2_rho_m3, &clarke2027)?)?;
+
+    // clarke2027.add_function(wrap_pyfunction!(virac2_rho_m2_elm, &clarke2027)?)?;
 
     community.add_submodule(&clarke2027)?;
 

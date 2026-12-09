@@ -18,7 +18,7 @@ pub fn integrate_gaussian(
     mu: f64,
     sigma: f64,
 ) -> f64 {
-    assert!(sigma > 0.0, "Gaussian Integral -- Sigma must be positive");
+    assert!(sigma > 0.0, "Gaussian Integral -- Sigma (={sigma}) must be positive");
 
     let normal = Normal::new(mu, sigma)
         .expect("Invalid Gaussian parameters");
