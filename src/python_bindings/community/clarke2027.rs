@@ -4,6 +4,9 @@ pub use c27_virac2_rho_m3::virac2_rho_m3;
 mod c27_virac2_rho_m2;
 pub use c27_virac2_rho_m2::virac2_rho_m2;
 
+mod f_virac2_rho_mu;
+pub use f_virac2_rho_mu::virac2_rho_mu;
+
 // mod c27_virac2_rho_m2_elm;
 // pub use c27_virac2_rho_m2_elm::virac2_rho_m2_elm;
 

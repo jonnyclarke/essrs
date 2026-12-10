@@ -6,6 +6,9 @@ pub use virac2_rho_ks_m2::C27virac2RhoM2;
 mod virac2_rho_ks_m3;
 pub use virac2_rho_ks_m3::C27virac2RhoM3;
 
+mod virac2_rho_mu;
+pub use virac2_rho_mu::C27virac2RhoMu;
+
 // mod virac2_rho_ks_m2_elm;
 // pub use virac2_rho_ks_m2_elm::C27virac2RhoM2ELM;
 
