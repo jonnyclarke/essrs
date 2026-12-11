@@ -7,6 +7,9 @@ pub use c27_virac2_rho_m2::virac2_rho_m2;
 mod f_virac2_rho_mu;
 pub use f_virac2_rho_mu::virac2_rho_mu;
 
+mod f_virac2_rho_mu_spline;
+pub use f_virac2_rho_mu_spline::virac2_rho_mu_spline;
+
 // mod c27_virac2_rho_m2_elm;
 // pub use c27_virac2_rho_m2_elm::virac2_rho_m2_elm;
 

@@ -26,6 +26,7 @@ use crate::{
             virac2_rho_m3,
             // density -- distance modulus
             virac2_rho_mu,
+            virac2_rho_mu_spline,
             //
             // virac2_rho_m2_elm,
             // // -- proper motion fits
@@ -316,6 +317,9 @@ fn _essrs(m: &Bound<'_, PyModule>) -> PyResult<()> {
     clarke2027.add_function(wrap_pyfunction!(virac2_rho_m3, &clarke2027)?)?;
 
     clarke2027.add_function(wrap_pyfunction!(virac2_rho_mu, &clarke2027)?)?;
+    clarke2027.add_function(wrap_pyfunction!(virac2_rho_mu_spline, &clarke2027)?)?;
+
+    
 
     // clarke2027.add_function(wrap_pyfunction!(virac2_rho_m2_elm, &clarke2027)?)?;
 
