@@ -15,7 +15,7 @@ pub struct C27virac2RhoMuSpline {
     lf_conv: Array2<f64>,
     spline_basis: Array2<f64>,
 
-    // softplus: Vec<usize>,
+    softplus: Vec<usize>,
 }
 
 impl C27virac2RhoMuSpline {
@@ -28,7 +28,7 @@ impl C27virac2RhoMuSpline {
             lf_conv,
             spline_basis,
 
-            // softplus
+            softplus
         }
     }
 }
@@ -41,14 +41,14 @@ impl Parametrised for C27virac2RhoMuSpline {
 
 impl ParameterTransformerConfig for C27virac2RhoMuSpline {
     const HAS_LOGISTIC: bool = false;
-    const HAS_SOFTPLUS: bool = false;
+    const HAS_SOFTPLUS: bool = true;
     const HAS_TANH: bool = false;
     const HAS_ORDSEQ: bool = false;
     const HAS_STICK_BREAK: bool = false;
 
-    // fn softplus(&self) -> &[usize] {
-    //     &self.softplus
-    // }
+    fn softplus(&self) -> &[usize] {
+        &self.softplus
+    }
 }
 
 impl LogLikelihoodModel for C27virac2RhoMuSpline {
@@ -57,7 +57,10 @@ impl LogLikelihoodModel for C27virac2RhoMuSpline {
         // do the spline interpolation
         let weights = (&self.spline_basis * &parameters.insert_axis(Axis(0))).sum_axis(Axis(1));
         // map the densities into positive number space
-        let weights = weights.mapv(|x| softplus(x).unwrap());
+        // let weights = weights.mapv(|x| softplus(x).unwrap());
+        if weights.iter().any(|x| x < &0.0_f64) {
+            return Ok(f64::NEG_INFINITY)
+        }
 
         let rho_ks: Array1<f64> = (&self.lf_conv * &weights.insert_axis(Axis(1)))
             .sum_axis(Axis(0));
