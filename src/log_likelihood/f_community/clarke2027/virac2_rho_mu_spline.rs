@@ -6,48 +6,49 @@ use crate::{
     functions::{likelihood::log_normalised_gaussian, transforms::softplus::softplus}, log_likelihood::{LogLikelihoodModel, ParameterTransformerConfig, Parametrised},
 };
 
+const N_SPLINE_BASIS: usize = 9;
 
-/// Fit density profile of RC -- 1 peak
+/// Fit a spline to density distribution
 pub struct C27virac2RhoMuSpline {
     n_rc: Array1<f64>,
     n_rc_err: Array1<f64>,
     lf_conv: Array2<f64>,
     spline_basis: Array2<f64>,
 
-    softplus: Vec<usize>,
+    // softplus: Vec<usize>,
 }
 
 impl C27virac2RhoMuSpline {
     /// Constructor
     pub fn new(n_rc: Array1<f64>, n_rc_err: Array1<f64>, lf_conv: Array2<f64>, spline_basis: Array2<f64>) -> Self {
-        let softplus: Vec<usize> = (0..5).collect();
+        let softplus: Vec<usize> = (0..N_SPLINE_BASIS).collect();
         Self {
             n_rc,
             n_rc_err,
             lf_conv,
             spline_basis,
 
-            softplus
+            // softplus
         }
     }
 }
 
 impl Parametrised for C27virac2RhoMuSpline {
     fn get_n_parameters(&self) -> usize {
-        5
+        N_SPLINE_BASIS
     }
 }
 
 impl ParameterTransformerConfig for C27virac2RhoMuSpline {
     const HAS_LOGISTIC: bool = false;
-    const HAS_SOFTPLUS: bool = true;
+    const HAS_SOFTPLUS: bool = false;
     const HAS_TANH: bool = false;
     const HAS_ORDSEQ: bool = false;
     const HAS_STICK_BREAK: bool = false;
 
-    fn softplus(&self) -> &[usize] {
-        &self.softplus
-    }
+    // fn softplus(&self) -> &[usize] {
+    //     &self.softplus
+    // }
 }
 
 impl LogLikelihoodModel for C27virac2RhoMuSpline {
