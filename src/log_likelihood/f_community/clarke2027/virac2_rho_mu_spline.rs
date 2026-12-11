@@ -3,10 +3,10 @@
 use ndarray::{Array1, ArrayView1, Array2, Axis};
 
 use crate::{
-    functions::{likelihood::log_normalised_gaussian, transforms::softplus::softplus}, log_likelihood::{LogLikelihoodModel, ParameterTransformerConfig, Parametrised},
+    functions::{likelihood::log_normalised_gaussian}, log_likelihood::{LogLikelihoodModel, ParameterTransformerConfig, Parametrised},
 };
 
-const N_SPLINE_BASIS: usize = 9;
+const N_SPLINE_BASIS: usize = 17;
 
 /// Fit a spline to density distribution
 pub struct C27virac2RhoMuSpline {
